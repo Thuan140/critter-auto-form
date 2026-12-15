@@ -1,0 +1,1988 @@
+{
+  "version": "1.9.7",
+  "data_date": "2026-09-22",
+  "families": [
+    {
+      "family_id": "zapup",
+      "name": "Zapup",
+      "element": "Lightning",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "zapup",
+          "name": "Zapup",
+          "tier": 1
+        },
+        {
+          "form_id": "zapooch",
+          "name": "Zapooch",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "clucky",
+      "name": "Clucky",
+      "element": "Grass",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "clucky",
+          "name": "Clucky",
+          "tier": 1
+        },
+        {
+          "form_id": "cluckeroo",
+          "name": "Cluckeroo",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "cindermunk",
+      "name": "Cindermunk",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "cindermunk",
+          "name": "Cindermunk",
+          "tier": 1
+        },
+        {
+          "form_id": "embertail",
+          "name": "Embertail",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "shellshy",
+      "name": "Shellshy",
+      "element": "Water",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "shellshy",
+          "name": "Shellshy",
+          "tier": 1
+        },
+        {
+          "form_id": "boldclaw",
+          "name": "Boldclaw",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "capywata",
+      "name": "Capywata",
+      "element": "Water",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "capywata",
+          "name": "Capywata",
+          "tier": 1
+        },
+        {
+          "form_id": "capypapa",
+          "name": "Capypapa",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "sparkrow",
+      "name": "Sparkrow",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "sparkrow",
+          "name": "Sparkrow",
+          "tier": 1
+        },
+        {
+          "form_id": "scorchwing",
+          "name": "Scorchwing",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "solpear",
+      "name": "Solpear",
+      "element": "Grass",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "solpear",
+          "name": "Solpear",
+          "tier": 1
+        },
+        {
+          "form_id": "pearpair",
+          "name": "Pearpair",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "mudrump",
+      "name": "Mudrump",
+      "element": "Rock",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "mudrump",
+          "name": "Mudrump",
+          "tier": 1
+        },
+        {
+          "form_id": "rockhog",
+          "name": "Rockhog",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "wobbler",
+      "name": "Wobbler",
+      "element": "Lightning",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "wobbler",
+          "name": "Wobbler",
+          "tier": 1
+        },
+        {
+          "form_id": "boltskipper",
+          "name": "Boltskipper",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "dozy",
+      "name": "Dozy",
+      "element": "Rock",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "dozy",
+          "name": "Dozy",
+          "tier": 1
+        },
+        {
+          "form_id": "snoozebo",
+          "name": "Snoozebo",
+          "tier": 2
+        }
+      ]
+    },
+    {
+      "family_id": "frostnip",
+      "name": "Frostnip",
+      "element": "Water",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "frostnip",
+          "name": "Frostnip",
+          "tier": 1
+        },
+        {
+          "form_id": "frostpaw",
+          "name": "Frostpaw",
+          "tier": 2
+        },
+        {
+          "form_id": "frostique",
+          "name": "Frostique",
+          "tier": 3
+        },
+        {
+          "form_id": "frostluna",
+          "name": "Frostluna",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "pyropup",
+      "name": "Pyropup",
+      "element": "Fire",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "pyropup",
+          "name": "Pyropup",
+          "tier": 1
+        },
+        {
+          "form_id": "pyrohound",
+          "name": "Pyrohound",
+          "tier": 2
+        },
+        {
+          "form_id": "hellhound",
+          "name": "Hellhound",
+          "tier": 3
+        },
+        {
+          "form_id": "pyrodaemon",
+          "name": "Pyrodaemon",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "frugling",
+      "name": "Frugling",
+      "element": "Grass",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "frugling",
+          "name": "Frugling",
+          "tier": 1
+        },
+        {
+          "form_id": "frugatoad",
+          "name": "Frugatoad",
+          "tier": 2
+        },
+        {
+          "form_id": "frugagon",
+          "name": "Frugagon",
+          "tier": 3
+        },
+        {
+          "form_id": "frugantuan",
+          "name": "Frugantuan",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "rubblet",
+      "name": "Rubblet",
+      "element": "Rock",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "rubblet",
+          "name": "Rubblet",
+          "tier": 1
+        },
+        {
+          "form_id": "cobbledon",
+          "name": "Cobbledon",
+          "tier": 2
+        },
+        {
+          "form_id": "rockzilla",
+          "name": "Rockzilla",
+          "tier": 3
+        },
+        {
+          "form_id": "meteorax",
+          "name": "Meteorax",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "zappur",
+      "name": "Zappur",
+      "element": "Lightning",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "zappur",
+          "name": "Zappur",
+          "tier": 1
+        },
+        {
+          "form_id": "electroar",
+          "name": "Electroar",
+          "tier": 2
+        },
+        {
+          "form_id": "blitzmane",
+          "name": "Blitzmane",
+          "tier": 3
+        },
+        {
+          "form_id": "stormlion",
+          "name": "Stormlion",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "sealing",
+      "name": "Sealing",
+      "element": "Water",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "sealing",
+          "name": "Sealing",
+          "tier": 1
+        },
+        {
+          "form_id": "sealoon",
+          "name": "Sealoon",
+          "tier": 2
+        },
+        {
+          "form_id": "seaswirl",
+          "name": "Seaswirl",
+          "tier": 3
+        },
+        {
+          "form_id": "sealord",
+          "name": "Sealord",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "blueflick",
+      "name": "Blueflick",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "blueflick",
+          "name": "Blueflick",
+          "tier": 1
+        },
+        {
+          "form_id": "ignisnap",
+          "name": "Ignisnap",
+          "tier": 2
+        },
+        {
+          "form_id": "azurion",
+          "name": "Azurion",
+          "tier": 3
+        },
+        {
+          "form_id": "newflamander",
+          "name": "Newflamander",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "manteeny",
+      "name": "Manteeny",
+      "element": "Grass",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "manteeny",
+          "name": "Manteeny",
+          "tier": 1
+        },
+        {
+          "form_id": "stalkerix",
+          "name": "Stalkerix",
+          "tier": 2
+        },
+        {
+          "form_id": "serrabloom",
+          "name": "Serrabloom",
+          "tier": 3
+        },
+        {
+          "form_id": "orchitoria",
+          "name": "Orchitoria",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "gibber",
+      "name": "Gibber",
+      "element": "Rock",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "gibber",
+          "name": "Gibber",
+          "tier": 1
+        },
+        {
+          "form_id": "turtuff",
+          "name": "Turtuff",
+          "tier": 2
+        },
+        {
+          "form_id": "rockshell",
+          "name": "Rockshell",
+          "tier": 3
+        },
+        {
+          "form_id": "terraton",
+          "name": "Terraton",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "voltfawn",
+      "name": "Voltfawn",
+      "element": "Lightning",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "voltfawn",
+          "name": "Voltfawn",
+          "tier": 1
+        },
+        {
+          "form_id": "sparkdoe",
+          "name": "Sparkdoe",
+          "tier": 2
+        },
+        {
+          "form_id": "zapantler",
+          "name": "Zapantler",
+          "tier": 3
+        },
+        {
+          "form_id": "magnedart",
+          "name": "Magnedart",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "droppit",
+      "name": "Droppit",
+      "element": "Water",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "droppit",
+          "name": "Droppit",
+          "tier": 1
+        },
+        {
+          "form_id": "bubbit",
+          "name": "Bubbit",
+          "tier": 2
+        },
+        {
+          "form_id": "tideon",
+          "name": "Tideon",
+          "tier": 3
+        },
+        {
+          "form_id": "haplysia",
+          "name": "Haplysia",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "sparkit",
+      "name": "Sparkit",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "sparkit",
+          "name": "Sparkit",
+          "tier": 1
+        },
+        {
+          "form_id": "firefox",
+          "name": "Firefox",
+          "tier": 2
+        },
+        {
+          "form_id": "flarevix",
+          "name": "Flarevix",
+          "tier": 3
+        },
+        {
+          "form_id": "phantifox",
+          "name": "Phantifox",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "goonbug",
+      "name": "Goonbug",
+      "element": "Grass",
+      "role": "Specialist",
+      "forms": [
+        {
+          "form_id": "goonbug",
+          "name": "Goonbug",
+          "tier": 1
+        },
+        {
+          "form_id": "capobeetle",
+          "name": "Capobeetle",
+          "tier": 2
+        },
+        {
+          "form_id": "donscarab",
+          "name": "Donscarab",
+          "tier": 3
+        },
+        {
+          "form_id": "beetleknight",
+          "name": "Beetleknight",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "punchimp",
+      "name": "Punchimp",
+      "element": "Rock",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "punchimp",
+          "name": "Punchimp",
+          "tier": 1
+        },
+        {
+          "form_id": "rockfu",
+          "name": "Rockfu",
+          "tier": 2
+        },
+        {
+          "form_id": "rockwu",
+          "name": "Rockwu",
+          "tier": 3
+        },
+        {
+          "form_id": "rockong",
+          "name": "Rockong",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "voltkit",
+      "name": "Voltkit",
+      "element": "Lightning",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "voltkit",
+          "name": "Voltkit",
+          "tier": 1
+        },
+        {
+          "form_id": "voltling",
+          "name": "Voltling",
+          "tier": 2
+        },
+        {
+          "form_id": "voltverine",
+          "name": "Voltverine",
+          "tier": 3
+        },
+        {
+          "form_id": "voltreaver",
+          "name": "Voltreaver",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "waddledo",
+      "name": "Waddledo",
+      "element": "Water",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "waddledo",
+          "name": "Waddledo",
+          "tier": 1
+        },
+        {
+          "form_id": "swaystroll",
+          "name": "Swaystroll",
+          "tier": 2
+        },
+        {
+          "form_id": "stoodbeak",
+          "name": "Stoodbeak",
+          "tier": 3
+        },
+        {
+          "form_id": "glideflip",
+          "name": "Glideflip",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "zapuni",
+      "name": "Zapuni",
+      "element": "Lightning",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "zapuni",
+          "name": "Zapuni",
+          "tier": 1
+        },
+        {
+          "form_id": "surgehoof",
+          "name": "Surgehoof",
+          "tier": 2
+        },
+        {
+          "form_id": "voltmare",
+          "name": "Voltmare",
+          "tier": 3
+        },
+        {
+          "form_id": "boltallion",
+          "name": "Boltallion",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "gopher",
+      "name": "Gopher",
+      "element": "Rock",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "gopher",
+          "name": "Gopher",
+          "tier": 1
+        },
+        {
+          "form_id": "watchroo",
+          "name": "Watchroo",
+          "tier": 2
+        },
+        {
+          "form_id": "bastogard",
+          "name": "Bastogard",
+          "tier": 3
+        },
+        {
+          "form_id": "cratzar",
+          "name": "Cratzar",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "ashlarva",
+      "name": "Ashlarva",
+      "element": "Fire",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "ashlarva",
+          "name": "Ashlarva",
+          "tier": 1
+        },
+        {
+          "form_id": "firecoil",
+          "name": "Firecoil",
+          "tier": 2
+        },
+        {
+          "form_id": "charflutter",
+          "name": "Charflutter",
+          "tier": 3
+        },
+        {
+          "form_id": "chrysolaria",
+          "name": "Chrysolaria",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "pandaroo",
+      "name": "Pandaroo",
+      "element": "Grass",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "pandaroo",
+          "name": "Pandaroo",
+          "tier": 1
+        },
+        {
+          "form_id": "pandaroot",
+          "name": "Pandaroot",
+          "tier": 2
+        },
+        {
+          "form_id": "pandarrior",
+          "name": "Pandarrior",
+          "tier": 3
+        },
+        {
+          "form_id": "pandagrand",
+          "name": "Pandagrand",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "cribbler",
+      "name": "Cribbler",
+      "element": "Water",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "cribbler",
+          "name": "Cribbler",
+          "tier": 1
+        },
+        {
+          "form_id": "clawzor",
+          "name": "Clawzor",
+          "tier": 2
+        },
+        {
+          "form_id": "dreadclaw",
+          "name": "Dreadclaw",
+          "tier": 3
+        },
+        {
+          "form_id": "cribking",
+          "name": "Cribking",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "shrimpyro",
+      "name": "Shrimpyro",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "shrimpyro",
+          "name": "Shrimpyro",
+          "tier": 1
+        },
+        {
+          "form_id": "pyroprawn",
+          "name": "Pyroprawn",
+          "tier": 2
+        },
+        {
+          "form_id": "pyroclobster",
+          "name": "Pyroclobster",
+          "tier": 3
+        },
+        {
+          "form_id": "pyroviathan",
+          "name": "Pyroviathan",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "buddi",
+      "name": "Buddi",
+      "element": "Grass",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "buddi",
+          "name": "Buddi",
+          "tier": 1
+        },
+        {
+          "form_id": "sunfleur",
+          "name": "Sunfleur",
+          "tier": 2
+        },
+        {
+          "form_id": "solaflora",
+          "name": "Solaflora",
+          "tier": 3
+        },
+        {
+          "form_id": "heliabloom",
+          "name": "Heliabloom",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "joeyo",
+      "name": "Joeyo",
+      "element": "Rock",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "joeyo",
+          "name": "Joeyo",
+          "tier": 1
+        },
+        {
+          "form_id": "puncharoo",
+          "name": "Puncharoo",
+          "tier": 2
+        },
+        {
+          "form_id": "kangachamp",
+          "name": "Kangachamp",
+          "tier": 3
+        },
+        {
+          "form_id": "kaiseroo",
+          "name": "Kaiseroo",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "sparkeet",
+      "name": "Sparkeet",
+      "element": "Lightning",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "sparkeet",
+          "name": "Sparkeet",
+          "tier": 1
+        },
+        {
+          "form_id": "buzzbeak",
+          "name": "Buzzbeak",
+          "tier": 2
+        },
+        {
+          "form_id": "toucanzam",
+          "name": "Toucanzam",
+          "tier": 3
+        },
+        {
+          "form_id": "technocan",
+          "name": "Technocan",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "sackling",
+      "name": "Sackling",
+      "element": "Grass",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "sackling",
+          "name": "Sackling",
+          "tier": 1
+        },
+        {
+          "form_id": "jarachnid",
+          "name": "Jarachnid",
+          "tier": 2
+        },
+        {
+          "form_id": "terracrawler",
+          "name": "Terracrawler",
+          "tier": 3
+        },
+        {
+          "form_id": "weaverfang",
+          "name": "Weaverfang",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "skinklet",
+      "name": "Skinklet",
+      "element": "Water",
+      "role": "Specialist",
+      "forms": [
+        {
+          "form_id": "skinklet",
+          "name": "Skinklet",
+          "tier": 1
+        },
+        {
+          "form_id": "skinkoon",
+          "name": "Skinkoon",
+          "tier": 2
+        },
+        {
+          "form_id": "ninjaguana",
+          "name": "Ninjaguana",
+          "tier": 3
+        },
+        {
+          "form_id": "hychroma",
+          "name": "Hychroma",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "souphog",
+      "name": "Souphog",
+      "element": "Fire",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "souphog",
+          "name": "Souphog",
+          "tier": 1
+        },
+        {
+          "form_id": "grillhog",
+          "name": "Grillhog",
+          "tier": 2
+        },
+        {
+          "form_id": "hothog",
+          "name": "Hothog",
+          "tier": 3
+        },
+        {
+          "form_id": "searhog",
+          "name": "Searhog",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "shardsnail",
+      "name": "Shardsnail",
+      "element": "Rock",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "shardsnail",
+          "name": "Shardsnail",
+          "tier": 1
+        },
+        {
+          "form_id": "gemsnail",
+          "name": "Gemsnail",
+          "tier": 2
+        },
+        {
+          "form_id": "jewelsnail",
+          "name": "Jewelsnail",
+          "tier": 3
+        },
+        {
+          "form_id": "crystalsnail",
+          "name": "Crystalsnail",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "cheerling",
+      "name": "Cheerling",
+      "element": "Lightning",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "cheerling",
+          "name": "Cheerling",
+          "tier": 1
+        },
+        {
+          "form_id": "cheerlet",
+          "name": "Cheerlet",
+          "tier": 2
+        },
+        {
+          "form_id": "cheerspring",
+          "name": "Cheerspring",
+          "tier": 3
+        },
+        {
+          "form_id": "cheerstella",
+          "name": "Cheerstella",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "cactobud",
+      "name": "Cactobud",
+      "element": "Grass",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "cactobud",
+          "name": "Cactobud",
+          "tier": 1
+        },
+        {
+          "form_id": "cactobloom",
+          "name": "Cactobloom",
+          "tier": 2
+        },
+        {
+          "form_id": "cactoczar",
+          "name": "Cactoczar",
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "family_id": "lullelly",
+      "name": "Lullelly",
+      "element": "Water",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "lullelly",
+          "name": "Lullelly",
+          "tier": 1
+        },
+        {
+          "form_id": "yawnelly",
+          "name": "Yawnelly",
+          "tier": 2
+        },
+        {
+          "form_id": "souverelle",
+          "name": "Souverelle",
+          "tier": 3
+        },
+        {
+          "form_id": "somnrayna",
+          "name": "Somnrayna",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "tindercub",
+      "name": "Tindercub",
+      "element": "Fire",
+      "role": "Specialist",
+      "forms": [
+        {
+          "form_id": "tindercub",
+          "name": "Tindercub",
+          "tier": 1
+        },
+        {
+          "form_id": "kitjitsu",
+          "name": "Kitjitsu",
+          "tier": 2
+        },
+        {
+          "form_id": "taiglow",
+          "name": "Taiglow",
+          "tier": 3
+        },
+        {
+          "form_id": "saberheart",
+          "name": "Saberheart",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "humbug",
+      "name": "Humbug",
+      "element": "Rock",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "humbug",
+          "name": "Humbug",
+          "tier": 1
+        },
+        {
+          "form_id": "humbleetle",
+          "name": "Humbleetle",
+          "tier": 2
+        },
+        {
+          "form_id": "zenscarab",
+          "name": "Zenscarab",
+          "tier": 3
+        },
+        {
+          "form_id": "hierotyrus",
+          "name": "Hierotyrus",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "fluffle",
+      "name": "Fluffle",
+      "element": "Lightning",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "fluffle",
+          "name": "Fluffle",
+          "tier": 1
+        },
+        {
+          "form_id": "nimbuzzy",
+          "name": "Nimbuzzy",
+          "tier": 2
+        },
+        {
+          "form_id": "galewether",
+          "name": "Galewether",
+          "tier": 3
+        },
+        {
+          "form_id": "cosmoram",
+          "name": "Cosmoram",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "funglet",
+      "name": "Funglet",
+      "element": "Grass",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "funglet",
+          "name": "Funglet",
+          "tier": 1
+        },
+        {
+          "form_id": "trippet",
+          "name": "Trippet",
+          "tier": 2
+        },
+        {
+          "form_id": "hyphoria",
+          "name": "Hyphoria",
+          "tier": 3
+        },
+        {
+          "form_id": "ecstamira",
+          "name": "Ecstamira",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "dewgrub",
+      "name": "Dewgrub",
+      "element": "Water",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "dewgrub",
+          "name": "Dewgrub",
+          "tier": 1
+        },
+        {
+          "form_id": "ripplewing",
+          "name": "Ripplewing",
+          "tier": 2
+        },
+        {
+          "form_id": "waveflutter",
+          "name": "Waveflutter",
+          "tier": 3
+        },
+        {
+          "form_id": "morphanessa",
+          "name": "Morphanessa",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "fumekit",
+      "name": "Fumekit",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "fumekit",
+          "name": "Fumekit",
+          "tier": 1
+        },
+        {
+          "form_id": "sulfunk",
+          "name": "Sulfunk",
+          "tier": 2
+        },
+        {
+          "form_id": "magmusk",
+          "name": "Magmusk",
+          "tier": 3
+        },
+        {
+          "form_id": "blastniff",
+          "name": "Blastniff",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "taptail",
+      "name": "Taptail",
+      "element": "Rock",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "taptail",
+          "name": "Taptail",
+          "tier": 1
+        },
+        {
+          "form_id": "rattlecoil",
+          "name": "Rattlecoil",
+          "tier": 2
+        },
+        {
+          "form_id": "clangnaga",
+          "name": "Clangnaga",
+          "tier": 3
+        },
+        {
+          "form_id": "dharmadder",
+          "name": "Dharmadder",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "kittazap",
+      "name": "Kittazap",
+      "element": "Lightning",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "kittazap",
+          "name": "Kittazap",
+          "tier": 1
+        },
+        {
+          "form_id": "nekowatt",
+          "name": "Nekowatt",
+          "tier": 2
+        },
+        {
+          "form_id": "voltazar",
+          "name": "Voltazar",
+          "tier": 3
+        },
+        {
+          "form_id": "thunderpaw",
+          "name": "Thunderpaw",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "lollama",
+      "name": "Lollama",
+      "element": "Grass",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "lollama",
+          "name": "Lollama",
+          "tier": 1
+        },
+        {
+          "form_id": "slobberlama",
+          "name": "Slobberlama",
+          "tier": 2
+        },
+        {
+          "form_id": "ptooielama",
+          "name": "Ptooielama",
+          "tier": 3
+        },
+        {
+          "form_id": "blechlama",
+          "name": "Blechlama",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "dumbopus",
+      "name": "Dumbopus",
+      "element": "Water",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "dumbopus",
+          "name": "Dumbopus",
+          "tier": 1
+        },
+        {
+          "form_id": "dazopus",
+          "name": "Dazopus",
+          "tier": 2
+        },
+        {
+          "form_id": "fishopus",
+          "name": "Fishopus",
+          "tier": 3
+        },
+        {
+          "form_id": "lordopus",
+          "name": "Lordopus",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "flameow",
+      "name": "Flameow",
+      "element": "Fire",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "flameow",
+          "name": "Flameow",
+          "tier": 1
+        },
+        {
+          "form_id": "nekoflare",
+          "name": "Nekoflare",
+          "tier": 2
+        },
+        {
+          "form_id": "silversear",
+          "name": "Silversear",
+          "tier": 3
+        },
+        {
+          "form_id": "cinderclaw",
+          "name": "Cinderclaw",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "drilleroo",
+      "name": "Drilleroo",
+      "element": "Rock",
+      "role": "Specialist",
+      "forms": [
+        {
+          "form_id": "drilleroo",
+          "name": "Drilleroo",
+          "tier": 1
+        },
+        {
+          "form_id": "cragolin",
+          "name": "Cragolin",
+          "tier": 2
+        },
+        {
+          "form_id": "borelord",
+          "name": "Borelord",
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "family_id": "zaplet",
+      "name": "Zaplet",
+      "element": "Lightning",
+      "role": "Specialist",
+      "forms": [
+        {
+          "form_id": "zaplet",
+          "name": "Zaplet",
+          "tier": 1
+        },
+        {
+          "form_id": "synthhog",
+          "name": "Synthhog",
+          "tier": 2
+        },
+        {
+          "form_id": "sonarbat",
+          "name": "Sonarbat",
+          "tier": 3
+        },
+        {
+          "form_id": "umbraveil",
+          "name": "Umbraveil",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "maskfry",
+      "name": "Maskfry",
+      "element": "Water",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "maskfry",
+          "name": "Maskfry",
+          "tier": 1
+        },
+        {
+          "form_id": "ospisces",
+          "name": "Ospisces",
+          "tier": 2
+        },
+        {
+          "form_id": "armorjaw",
+          "name": "Armorjaw",
+          "tier": 3
+        },
+        {
+          "form_id": "dagondeep",
+          "name": "Dagondeep",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "hootlet",
+      "name": "Hootlet",
+      "element": "Grass",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "hootlet",
+          "name": "Hootlet",
+          "tier": 1
+        },
+        {
+          "form_id": "tikowl",
+          "name": "Tikowl",
+          "tier": 2
+        },
+        {
+          "form_id": "chronerva",
+          "name": "Chronerva",
+          "tier": 3
+        },
+        {
+          "form_id": "hypnostrix",
+          "name": "Hypnostrix",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "momopo",
+      "name": "Momopo",
+      "element": "Rock",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "momopo",
+          "name": "Momopo",
+          "tier": 1
+        },
+        {
+          "form_id": "lulupo",
+          "name": "Lulupo",
+          "tier": 2
+        },
+        {
+          "form_id": "lilypo",
+          "name": "Lilypo",
+          "tier": 3
+        },
+        {
+          "form_id": "gemmapo",
+          "name": "Gemmapo",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "blowfin",
+      "name": "Blowfin",
+      "element": "Fire",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "blowfin",
+          "name": "Blowfin",
+          "tier": 1
+        },
+        {
+          "form_id": "puffbelly",
+          "name": "Puffbelly",
+          "tier": 2
+        },
+        {
+          "form_id": "chefugu",
+          "name": "Chefugu",
+          "tier": 3
+        },
+        {
+          "form_id": "pyromaki",
+          "name": "Pyromaki",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "glowfly",
+      "name": "Glowfly",
+      "element": "Lightning",
+      "role": "Healer",
+      "forms": [
+        {
+          "form_id": "glowfly",
+          "name": "Glowfly",
+          "tier": 1
+        },
+        {
+          "form_id": "phosflare",
+          "name": "Phosflare",
+          "tier": 2
+        },
+        {
+          "form_id": "glimmerwing",
+          "name": "Glimmerwing",
+          "tier": 3
+        },
+        {
+          "form_id": "luminastra",
+          "name": "Luminastra",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "poakie",
+      "name": "Poakie",
+      "element": "Fire",
+      "role": "Guardian",
+      "forms": [
+        {
+          "form_id": "poakie",
+          "name": "Poakie",
+          "tier": 1
+        },
+        {
+          "form_id": "sizzribb",
+          "name": "Sizzribb",
+          "tier": 2
+        },
+        {
+          "form_id": "lickflicker",
+          "name": "Lickflicker",
+          "tier": 3
+        },
+        {
+          "form_id": "ignitoad",
+          "name": "Ignitoad",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "budboo",
+      "name": "Budboo",
+      "element": "Grass",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "budboo",
+          "name": "Budboo",
+          "tier": 1
+        },
+        {
+          "form_id": "snapshade",
+          "name": "Snapshade",
+          "tier": 2
+        },
+        {
+          "form_id": "thornwisp",
+          "name": "Thornwisp",
+          "tier": 3
+        },
+        {
+          "form_id": "chomperwraith",
+          "name": "Chomperwraith",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "cavyzap",
+      "name": "Cavyzap",
+      "element": "Lightning",
+      "role": "DPS",
+      "forms": [
+        {
+          "form_id": "cavyzap",
+          "name": "Cavyzap",
+          "tier": 1
+        },
+        {
+          "form_id": "hippiehog",
+          "name": "Hippiehog",
+          "tier": 2
+        },
+        {
+          "form_id": "wheekroller",
+          "name": "Wheekroller",
+          "tier": 3
+        },
+        {
+          "form_id": "gigagnash",
+          "name": "Gigagnash",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "snowcub",
+      "name": "Snowcub",
+      "element": "Water",
+      "role": "Tank",
+      "forms": [
+        {
+          "form_id": "snowcub",
+          "name": "Snowcub",
+          "tier": 1
+        },
+        {
+          "form_id": "polarpaw",
+          "name": "Polarpaw",
+          "tier": 2
+        },
+        {
+          "form_id": "blizzgrizz",
+          "name": "Blizzgrizz",
+          "tier": 3
+        },
+        {
+          "form_id": "anglerbear",
+          "name": "Anglerbear",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "ringtail",
+      "name": "Ringtail",
+      "element": "Rock",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "ringtail",
+          "name": "Ringtail",
+          "tier": 1
+        },
+        {
+          "form_id": "rizzler",
+          "name": "Rizzler",
+          "tier": 2
+        },
+        {
+          "form_id": "zorrock",
+          "name": "Zorrock",
+          "tier": 3
+        },
+        {
+          "form_id": "phantothief",
+          "name": "Phantothief",
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "family_id": "dolphie",
+      "name": "Dolphie",
+      "element": "Water",
+      "role": "Support",
+      "forms": [
+        {
+          "form_id": "dolphie",
+          "name": "Dolphie",
+          "tier": 1
+        },
+        {
+          "form_id": "blubbles",
+          "name": "Blubbles",
+          "tier": 2
+        },
+        {
+          "form_id": "aquariel",
+          "name": "Aquariel",
+          "tier": 3
+        },
+        {
+          "form_id": "irisia",
+          "name": "Irisia",
+          "tier": 4
+        }
+      ]
+    }
+  ],
+  "form_to_family": {
+    "zapup": "zapup",
+    "zapooch": "zapup",
+    "clucky": "clucky",
+    "cluckeroo": "clucky",
+    "cindermunk": "cindermunk",
+    "embertail": "cindermunk",
+    "shellshy": "shellshy",
+    "boldclaw": "shellshy",
+    "capywata": "capywata",
+    "capypapa": "capywata",
+    "sparkrow": "sparkrow",
+    "scorchwing": "sparkrow",
+    "solpear": "solpear",
+    "pearpair": "solpear",
+    "mudrump": "mudrump",
+    "rockhog": "mudrump",
+    "wobbler": "wobbler",
+    "boltskipper": "wobbler",
+    "dozy": "dozy",
+    "snoozebo": "dozy",
+    "frostnip": "frostnip",
+    "frostpaw": "frostnip",
+    "frostique": "frostnip",
+    "frostluna": "frostnip",
+    "pyropup": "pyropup",
+    "pyrohound": "pyropup",
+    "hellhound": "pyropup",
+    "pyrodaemon": "pyropup",
+    "frugling": "frugling",
+    "frugatoad": "frugling",
+    "frugagon": "frugling",
+    "frugantuan": "frugling",
+    "rubblet": "rubblet",
+    "cobbledon": "rubblet",
+    "rockzilla": "rubblet",
+    "meteorax": "rubblet",
+    "zappur": "zappur",
+    "electroar": "zappur",
+    "blitzmane": "zappur",
+    "stormlion": "zappur",
+    "sealing": "sealing",
+    "sealoon": "sealing",
+    "seaswirl": "sealing",
+    "sealord": "sealing",
+    "blueflick": "blueflick",
+    "ignisnap": "blueflick",
+    "azurion": "blueflick",
+    "newflamander": "blueflick",
+    "manteeny": "manteeny",
+    "stalkerix": "manteeny",
+    "serrabloom": "manteeny",
+    "orchitoria": "manteeny",
+    "gibber": "gibber",
+    "turtuff": "gibber",
+    "rockshell": "gibber",
+    "terraton": "gibber",
+    "voltfawn": "voltfawn",
+    "sparkdoe": "voltfawn",
+    "zapantler": "voltfawn",
+    "magnedart": "voltfawn",
+    "droppit": "droppit",
+    "bubbit": "droppit",
+    "tideon": "droppit",
+    "haplysia": "droppit",
+    "sparkit": "sparkit",
+    "firefox": "sparkit",
+    "flarevix": "sparkit",
+    "phantifox": "sparkit",
+    "goonbug": "goonbug",
+    "capobeetle": "goonbug",
+    "donscarab": "goonbug",
+    "beetleknight": "goonbug",
+    "punchimp": "punchimp",
+    "rockfu": "punchimp",
+    "rockwu": "punchimp",
+    "rockong": "punchimp",
+    "voltkit": "voltkit",
+    "voltling": "voltkit",
+    "voltverine": "voltkit",
+    "voltreaver": "voltkit",
+    "waddledo": "waddledo",
+    "swaystroll": "waddledo",
+    "stoodbeak": "waddledo",
+    "glideflip": "waddledo",
+    "zapuni": "zapuni",
+    "surgehoof": "zapuni",
+    "voltmare": "zapuni",
+    "boltallion": "zapuni",
+    "gopher": "gopher",
+    "watchroo": "gopher",
+    "bastogard": "gopher",
+    "cratzar": "gopher",
+    "ashlarva": "ashlarva",
+    "firecoil": "ashlarva",
+    "charflutter": "ashlarva",
+    "chrysolaria": "ashlarva",
+    "pandaroo": "pandaroo",
+    "pandaroot": "pandaroo",
+    "pandarrior": "pandaroo",
+    "pandagrand": "pandaroo",
+    "cribbler": "cribbler",
+    "clawzor": "cribbler",
+    "dreadclaw": "cribbler",
+    "cribking": "cribbler",
+    "shrimpyro": "shrimpyro",
+    "pyroprawn": "shrimpyro",
+    "pyroclobster": "shrimpyro",
+    "pyroviathan": "shrimpyro",
+    "buddi": "buddi",
+    "sunfleur": "buddi",
+    "solaflora": "buddi",
+    "heliabloom": "buddi",
+    "joeyo": "joeyo",
+    "puncharoo": "joeyo",
+    "kangachamp": "joeyo",
+    "kaiseroo": "joeyo",
+    "sparkeet": "sparkeet",
+    "buzzbeak": "sparkeet",
+    "toucanzam": "sparkeet",
+    "technocan": "sparkeet",
+    "sackling": "sackling",
+    "jarachnid": "sackling",
+    "terracrawler": "sackling",
+    "weaverfang": "sackling",
+    "skinklet": "skinklet",
+    "skinkoon": "skinklet",
+    "ninjaguana": "skinklet",
+    "hychroma": "skinklet",
+    "souphog": "souphog",
+    "grillhog": "souphog",
+    "hothog": "souphog",
+    "searhog": "souphog",
+    "shardsnail": "shardsnail",
+    "gemsnail": "shardsnail",
+    "jewelsnail": "shardsnail",
+    "crystalsnail": "shardsnail",
+    "cheerling": "cheerling",
+    "cheerlet": "cheerling",
+    "cheerspring": "cheerling",
+    "cheerstella": "cheerling",
+    "cactobud": "cactobud",
+    "cactobloom": "cactobud",
+    "cactoczar": "cactobud",
+    "lullelly": "lullelly",
+    "yawnelly": "lullelly",
+    "souverelle": "lullelly",
+    "somnrayna": "lullelly",
+    "tindercub": "tindercub",
+    "kitjitsu": "tindercub",
+    "taiglow": "tindercub",
+    "saberheart": "tindercub",
+    "humbug": "humbug",
+    "humbleetle": "humbug",
+    "zenscarab": "humbug",
+    "hierotyrus": "humbug",
+    "fluffle": "fluffle",
+    "nimbuzzy": "fluffle",
+    "galewether": "fluffle",
+    "cosmoram": "fluffle",
+    "funglet": "funglet",
+    "trippet": "funglet",
+    "hyphoria": "funglet",
+    "ecstamira": "funglet",
+    "dewgrub": "dewgrub",
+    "ripplewing": "dewgrub",
+    "waveflutter": "dewgrub",
+    "morphanessa": "dewgrub",
+    "fumekit": "fumekit",
+    "sulfunk": "fumekit",
+    "magmusk": "fumekit",
+    "blastniff": "fumekit",
+    "taptail": "taptail",
+    "rattlecoil": "taptail",
+    "clangnaga": "taptail",
+    "dharmadder": "taptail",
+    "kittazap": "kittazap",
+    "nekowatt": "kittazap",
+    "voltazar": "kittazap",
+    "thunderpaw": "kittazap",
+    "lollama": "lollama",
+    "slobberlama": "lollama",
+    "ptooielama": "lollama",
+    "blechlama": "lollama",
+    "dumbopus": "dumbopus",
+    "dazopus": "dumbopus",
+    "fishopus": "dumbopus",
+    "lordopus": "dumbopus",
+    "flameow": "flameow",
+    "nekoflare": "flameow",
+    "silversear": "flameow",
+    "cinderclaw": "flameow",
+    "drilleroo": "drilleroo",
+    "cragolin": "drilleroo",
+    "borelord": "drilleroo",
+    "zaplet": "zaplet",
+    "synthhog": "zaplet",
+    "sonarbat": "zaplet",
+    "umbraveil": "zaplet",
+    "maskfry": "maskfry",
+    "ospisces": "maskfry",
+    "armorjaw": "maskfry",
+    "dagondeep": "maskfry",
+    "hootlet": "hootlet",
+    "tikowl": "hootlet",
+    "chronerva": "hootlet",
+    "hypnostrix": "hootlet",
+    "momopo": "momopo",
+    "lulupo": "momopo",
+    "lilypo": "momopo",
+    "gemmapo": "momopo",
+    "blowfin": "blowfin",
+    "puffbelly": "blowfin",
+    "chefugu": "blowfin",
+    "pyromaki": "blowfin",
+    "glowfly": "glowfly",
+    "phosflare": "glowfly",
+    "glimmerwing": "glowfly",
+    "luminastra": "glowfly",
+    "poakie": "poakie",
+    "sizzribb": "poakie",
+    "lickflicker": "poakie",
+    "ignitoad": "poakie",
+    "budboo": "budboo",
+    "snapshade": "budboo",
+    "thornwisp": "budboo",
+    "chomperwraith": "budboo",
+    "cavyzap": "cavyzap",
+    "hippiehog": "cavyzap",
+    "wheekroller": "cavyzap",
+    "gigagnash": "cavyzap",
+    "snowcub": "snowcub",
+    "polarpaw": "snowcub",
+    "blizzgrizz": "snowcub",
+    "anglerbear": "snowcub",
+    "ringtail": "ringtail",
+    "rizzler": "ringtail",
+    "zorrock": "ringtail",
+    "phantothief": "ringtail",
+    "dolphie": "dolphie",
+    "blubbles": "dolphie",
+    "aquariel": "dolphie",
+    "irisia": "dolphie"
+  }
+}

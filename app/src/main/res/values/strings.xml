@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Đấu Thú Auto Form</string>
+    <string name="accessibility_service_label">Đấu Thú Auto - Điều khiển cảm ứng</string>
+    <string name="accessibility_service_description">Hỗ trợ tự động kéo thả xếp đội hình 5x5 theo Critter Formations và bấm tự động chiến đấu.</string>
+</resources>

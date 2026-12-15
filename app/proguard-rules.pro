@@ -1,0 +1,2 @@
+-keep class com.dauthu.auto.model.** { *; }
+-keep class com.dauthu.auto.data.** { *; }
