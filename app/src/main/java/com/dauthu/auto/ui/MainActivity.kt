@@ -259,8 +259,9 @@ private fun MainDashboardScreen(
                 }
                 Text(
                     "▶ / ⏸: Chạy/Dừng tự động đi map (thua → tự thử Form 2, 3...)\n" +
-                        "⚡: Xếp đội hình ải hiện tại ngay (1 lần, không tự bấm đánh)\n" +
-                        "⊞: Hiện khung lưới 5×5 & khay thẻ để kiểm tra độ khớp trên máy",
+                        "⚡: Xếp Form 1 của ải hiện tại ngay (1 lần)\n" +
+                        "⏭: Nhảy sang Form kế tiếp (Form 2, 3...) nếu thiếu T3\n" +
+                        "⊞: Hiện khung lưới 5×5 & khay thẻ để kiểm tra độ khớp",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 18.sp
@@ -292,7 +293,10 @@ private fun MainDashboardScreen(
                             isLoadingPreview = true
                             previewMsg = "Đang tải dữ liệu chương ${st.chapter}..."
                             scope.launch {
-                                val forms = repository.getFormationsForStage(st)
+                                val forms = repository.getFormationsForStage(
+                                    st,
+                                    preferLowestLevel = config.preferLowestLevel
+                                )
                                 previewForms = forms
                                 previewFormIdx = 0
                                 previewMsg = if (forms.isEmpty()) {
@@ -353,6 +357,25 @@ private fun MainDashboardScreen(
                     Switch(
                         checked = config.autoEnterFromMap,
                         onCheckedChange = { updateConfig(config.copy(autoEnterFromMap = it)) }
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Ưu tiên Form có Lv Tatari thấp nhất", fontSize = 14.sp)
+                        Text(
+                            "Thích hợp khi dàn Tatari của bạn còn T2 và cần form dễ qua trước",
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = config.preferLowestLevel,
+                        onCheckedChange = { updateConfig(config.copy(preferLowestLevel = it)) }
                     )
                 }
 

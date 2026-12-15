@@ -86,5 +86,9 @@ class FormationParsingTest {
         assertEquals(1, selected[0].placements.size)
         assertEquals(0, selected[0].placements[0].row)
         assertEquals(1, selected[0].placements[0].col)
+
+        val lowestFirst = FormationRepository.selectFormationsForStage(all, 6, preferLowestLevel = true)
+        assertEquals("alt_low", lowestFirst[0].id)
+        assertEquals("primary", lowestFirst[1].id)
     }
 }

@@ -140,7 +140,11 @@ class FloatingControlService : Service() {
         }
 
         val arrangeOnceBtn = makeIconButton("⚡", "#38BDF8", dp) {
-            engine.arrangeCurrentStageOnce(startBattleAfter = false)
+            engine.arrangeCurrentStageOnce(startBattleAfter = false, advanceToNextForm = false)
+        }
+
+        val nextFormBtn = makeIconButton("⏭", "#F59E0B", dp) {
+            engine.arrangeCurrentStageOnce(startBattleAfter = false, advanceToNextForm = true)
         }
 
         gridToggleBtn = makeIconButton("⊞", "#A78BFA", dp) {
@@ -156,6 +160,7 @@ class FloatingControlService : Service() {
         container.addView(statusText)
         container.addView(playPauseBtn)
         container.addView(arrangeOnceBtn)
+        container.addView(nextFormBtn)
         container.addView(gridToggleBtn)
         container.addView(closeBtn)
 

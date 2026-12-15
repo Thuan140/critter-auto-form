@@ -93,7 +93,8 @@ class FormationRepository(
 
         fun selectFormationsForStage(
             chapterFormations: List<FormationEntry>,
-            stage: Int
+            stage: Int,
+            preferLowestLevel: Boolean = false
         ): List<FormationEntry> {
             val exact = chapterFormations.filter { stage in it.stageStart..it.stageEnd }
             val candidates = if (exact.isNotEmpty()) {
@@ -108,11 +109,15 @@ class FormationRepository(
                     ?: emptyList()
             }
 
-            // Sort: selectedForWebsite first, then lowest tatariLevel, then deduplicate identical boards
-            val sorted = candidates.sortedWith(
+            // Sort either by lowest tatariLevel first or selectedForWebsite first, then deduplicate boards
+            val comparator = if (preferLowestLevel) {
+                compareBy<FormationEntry> { it.tatariLevel ?: Int.MAX_VALUE }
+                    .thenByDescending { it.selectedForWebsite }
+            } else {
                 compareByDescending<FormationEntry> { it.selectedForWebsite }
                     .thenBy { it.tatariLevel ?: Int.MAX_VALUE }
-            )
+            }
+            val sorted = candidates.sortedWith(comparator)
             val seen = HashSet<String>()
             return sorted.filter { seen.add(it.boardSignature()) }
         }
@@ -120,10 +125,11 @@ class FormationRepository(
 
     suspend fun getFormationsForStage(
         stageId: StageId,
-        forceRefresh: Boolean = false
+        forceRefresh: Boolean = false,
+        preferLowestLevel: Boolean = false
     ): List<FormationEntry> = withContext(Dispatchers.IO) {
         val chapterList = loadChapter(stageId.chapter, forceRefresh)
-        selectFormationsForStage(chapterList, stageId.stage)
+        selectFormationsForStage(chapterList, stageId.stage, preferLowestLevel)
     }
 
     suspend fun loadChapter(

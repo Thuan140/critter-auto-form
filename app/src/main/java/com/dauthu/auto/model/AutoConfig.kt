@@ -9,6 +9,7 @@ data class AutoConfig(
     val stepDelayMs: Long = 220L,
     val pollIntervalMs: Long = 1500L,
     val autoEnterFromMap: Boolean = true,
+    val preferLowestLevel: Boolean = false,
     val gridOffsetYDp: Float = 0f,
     val trayOffsetYDp: Float = 0f
 )
@@ -23,6 +24,7 @@ class ConfigStore(context: Context) {
         stepDelayMs = prefs.getLong("step_delay_ms", 220L).coerceIn(120L, 600L),
         pollIntervalMs = prefs.getLong("poll_interval_ms", 1500L).coerceIn(800L, 4000L),
         autoEnterFromMap = prefs.getBoolean("auto_enter_from_map", true),
+        preferLowestLevel = prefs.getBoolean("prefer_lowest_level", false),
         gridOffsetYDp = prefs.getFloat("grid_offset_y_dp", 0f).coerceIn(-60f, 60f),
         trayOffsetYDp = prefs.getFloat("tray_offset_y_dp", 0f).coerceIn(-60f, 60f)
     )
@@ -34,6 +36,7 @@ class ConfigStore(context: Context) {
             .putLong("step_delay_ms", config.stepDelayMs)
             .putLong("poll_interval_ms", config.pollIntervalMs)
             .putBoolean("auto_enter_from_map", config.autoEnterFromMap)
+            .putBoolean("prefer_lowest_level", config.preferLowestLevel)
             .putFloat("grid_offset_y_dp", config.gridOffsetYDp)
             .putFloat("tray_offset_y_dp", config.trayOffsetYDp)
             .apply()

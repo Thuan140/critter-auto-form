@@ -46,13 +46,29 @@ class TatariCardMatcher(
 
     private val featureCache = ConcurrentHashMap<String, SpriteFeature>()
 
-    private val centerWeights40: FloatArray by lazy {
-        FloatArray(40 * 40) { idx ->
+    private val cardUiMask40: BooleanArray by lazy {
+        BooleanArray(40 * 40) { idx ->
             val y = idx / 40
             val x = idx % 40
-            val dy = (y - 20f) / 15f
-            val dx = (x - 20f) / 15f
-            exp(-(dx * dx + dy * dy))
+            // Exclude top "Cấp XXX" text bar, top-left Element+Role icons, and bottom star row
+            val isTopText = y < 7
+            val isCornerBadges = y < 22 && x < 12
+            val isBottomStars = y >= 37
+            !(isTopText || isCornerBadges || isBottomStars)
+        }
+    }
+
+    private val centerWeights40: FloatArray by lazy {
+        FloatArray(40 * 40) { idx ->
+            if (!cardUiMask40[idx]) {
+                0f
+            } else {
+                val y = idx / 40
+                val x = idx % 40
+                val dy = (y - 21f) / 14f
+                val dx = (x - 22f) / 14f
+                exp(-(dx * dx + dy * dy))
+            }
         }
     }
 
@@ -119,10 +135,11 @@ class TatariCardMatcher(
     }
 
     private fun extractCardPortrait(screenBmp: Bitmap, rect: RectF2): Pair<IntArray, FloatArray> {
-        val x1 = (rect.left + rect.width * 0.08f).toInt().coerceIn(0, screenBmp.width - 2)
-        val y1 = (rect.top + rect.height * 0.17f).toInt().coerceIn(0, screenBmp.height - 2)
-        val x2 = (rect.left + rect.width * 0.94f).toInt().coerceIn(x1 + 2, screenBmp.width)
-        val y2 = (rect.top + rect.height * 0.84f).toInt().coerceIn(y1 + 2, screenBmp.height)
+        // Full-frame crop preserves 1:1 scale with reference sprites while cardUiMask40 masks UI badges
+        val x1 = (rect.left + rect.width * 0.02f).toInt().coerceIn(0, screenBmp.width - 2)
+        val y1 = (rect.top + rect.height * 0.06f).toInt().coerceIn(0, screenBmp.height - 2)
+        val x2 = (rect.left + rect.width * 0.98f).toInt().coerceIn(x1 + 2, screenBmp.width)
+        val y2 = (rect.top + rect.height * 0.88f).toInt().coerceIn(y1 + 2, screenBmp.height)
 
         val crop = Bitmap.createBitmap(screenBmp, x1, y1, x2 - x1, y2 - y1)
         val scaled = Bitmap.createScaledBitmap(crop, 40, 40, true)
@@ -150,7 +167,7 @@ class TatariCardMatcher(
                 val z = bestSlidingZncc(cardPixels40, tmpl)
                 if (z > bestZncc) bestZncc = z
             }
-            val combined = 0.70f * bestZncc + 0.30f * histSim
+            val combined = 0.85f * bestZncc + 0.15f * histSim
             if (combined > best) best = combined
         }
         return best
@@ -170,8 +187,8 @@ class TatariCardMatcher(
         }
         val hist = computeHsvHist(rawPixels, alphaWeights)
 
-        val templates = ArrayList<SpriteTemplate>(4)
-        for (sz in intArrayOf(28, 36)) {
+        val templates = ArrayList<SpriteTemplate>(6)
+        for (sz in intArrayOf(34, 38, 40)) {
             val scaled = Bitmap.createScaledBitmap(bmp, sz, sz, true)
             val px = IntArray(sz * sz)
             scaled.getPixels(px, 0, sz, 0, 0, sz, sz)
@@ -242,34 +259,56 @@ class TatariCardMatcher(
                 var sumR = 0f
                 var sumG = 0f
                 var sumB = 0f
+                var sumSR = 0f
+                var sumSG = 0f
+                var sumSB = 0f
+                var validCount = 0
                 for (i in 0 until n) {
                     val mIdx = mask[i]
                     val cy = dy + (mIdx / sz)
                     val cx = dx + (mIdx % sz)
-                    val px = cardPixels40[cy * 40 + cx]
+                    val cIdx = cy * 40 + cx
+                    if (!cardUiMask40[cIdx]) continue
+                    val px = cardPixels40[cIdx]
                     sumR += Color.red(px)
                     sumG += Color.green(px)
                     sumB += Color.blue(px)
+                    sumSR += tmpl.rCentered[i]
+                    sumSG += tmpl.gCentered[i]
+                    sumSB += tmpl.bCentered[i]
+                    validCount++
                 }
-                val meanR = sumR / n
-                val meanG = sumG / n
-                val meanB = sumB / n
+                if (validCount >= 55) {
+                    val meanR = sumR / validCount
+                    val meanG = sumG / validCount
+                    val meanB = sumB / validCount
+                    val meanSR = sumSR / validCount
+                    val meanSG = sumSG / validCount
+                    val meanSB = sumSB / validCount
 
-                var dotProd = 0f
-                var cardSq = 0f
-                for (i in 0 until n) {
-                    val mIdx = mask[i]
-                    val cy = dy + (mIdx / sz)
-                    val cx = dx + (mIdx % sz)
-                    val px = cardPixels40[cy * 40 + cx]
-                    val dr = Color.red(px) - meanR
-                    val dg = Color.green(px) - meanG
-                    val db = Color.blue(px) - meanB
-                    dotProd += dr * tmpl.rCentered[i] + dg * tmpl.gCentered[i] + db * tmpl.bCentered[i]
-                    cardSq += dr * dr + dg * dg + db * db
+                    var dotProd = 0f
+                    var cardSq = 0f
+                    var sprSq = 0f
+                    for (i in 0 until n) {
+                        val mIdx = mask[i]
+                        val cy = dy + (mIdx / sz)
+                        val cx = dx + (mIdx % sz)
+                        val cIdx = cy * 40 + cx
+                        if (!cardUiMask40[cIdx]) continue
+                        val px = cardPixels40[cIdx]
+                        val dr = Color.red(px) - meanR
+                        val dg = Color.green(px) - meanG
+                        val db = Color.blue(px) - meanB
+                        val sr = tmpl.rCentered[i] - meanSR
+                        val sg = tmpl.gCentered[i] - meanSG
+                        val sb = tmpl.bCentered[i] - meanSB
+                        dotProd += dr * sr + dg * sg + db * sb
+                        cardSq += dr * dr + dg * dg + db * db
+                        sprSq += sr * sr + sg * sg + sb * sb
+                    }
+                    val score = dotProd / (sqrt(sprSq * cardSq) + 1e-6f)
+                    if (score > best) best = score
                 }
-                val score = dotProd / (tmpl.norm * (sqrt(cardSq) + 1e-6f))
-                if (score > best) best = score
                 dx += 2
             }
             dy += 2

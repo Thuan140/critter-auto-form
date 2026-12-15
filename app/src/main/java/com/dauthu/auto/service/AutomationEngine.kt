@@ -6,7 +6,9 @@ import com.dauthu.auto.data.FormationRepository
 import com.dauthu.auto.data.TatariCatalog
 import com.dauthu.auto.model.AutoConfig
 import com.dauthu.auto.model.ConfigStore
+import com.dauthu.auto.model.Element
 import com.dauthu.auto.model.FormationEntry
+import com.dauthu.auto.model.Role
 import com.dauthu.auto.model.ScreenState
 import com.dauthu.auto.model.StageId
 import com.dauthu.auto.vision.LayoutGeometry
@@ -90,10 +92,10 @@ class AutomationEngine(context: Context) {
     }
 
     /**
-     * One-shot helper triggered from floating overlay ("Xếp ải này") to immediately
-     * read the current stage on SETUP screen and arrange its formation without starting the loop.
+     * One-shot helper triggered from floating overlay ("Xếp ải này" ⚡ or "Form kế tiếp" ⏭)
+     * to read the current stage on SETUP screen and arrange its formation.
      */
-    fun arrangeCurrentStageOnce(startBattleAfter: Boolean = false) {
+    fun arrangeCurrentStageOnce(startBattleAfter: Boolean = false, advanceToNextForm: Boolean = false) {
         if (loopJob?.isActive == true) {
             AutoStateBus.log("Đang chạy vòng lặp, hãy dừng trước khi xếp tay")
             return
@@ -124,23 +126,29 @@ class AutomationEngine(context: Context) {
                     AutoStateBus.log("Không đọc được số ải ở góc trên!")
                     return@launch
                 }
-                val forms = repository.getFormationsForStage(stage)
+                val forms = repository.getFormationsForStage(stage, preferLowestLevel = cfg.preferLowestLevel)
                 if (forms.isEmpty()) {
                     AutoStateBus.log("Không tìm thấy đội hình cho ải $stage trên critterformations.com")
                     return@launch
                 }
+                val nextIdx = if (advanceToNextForm && stage == trackedStage && forms.size > 1) {
+                    (currentFormIndex + 1) % forms.size
+                } else {
+                    0
+                }
                 trackedStage = stage
                 stageFormations = forms
-                currentFormIndex = 0
+                currentFormIndex = nextIdx
                 AutoStateBus.update {
                     it.copy(
                         isArranging = true,
                         currentStage = stage,
-                        formationIndex = 0,
+                        formationIndex = nextIdx,
                         formationTotal = forms.size
                     )
                 }
-                deployFormation(acc, cap, geo, cfg, forms[0])
+                deployFormation(acc, cap, geo, cfg, forms[nextIdx])
+                lastDeployedSignature = forms[nextIdx].boardSignature()
                 if (startBattleAfter) {
                     delay(350)
                     acc.tap(geo.setupAutoBattleRect().centerX, geo.setupAutoBattleRect().centerY)
@@ -218,7 +226,10 @@ class AutomationEngine(context: Context) {
                 if (stage != trackedStage || stageFormations.isEmpty()) {
                     trackedStage = stage
                     AutoStateBus.log("Đang tải đội hình ải $stage...")
-                    stageFormations = repository.getFormationsForStage(stage)
+                    stageFormations = repository.getFormationsForStage(
+                        stage,
+                        preferLowestLevel = cfg.preferLowestLevel
+                    )
                     currentFormIndex = 0
                     currentFormAttempts = 0
                     pendingDefeatSwitch = true
@@ -319,23 +330,44 @@ class AutomationEngine(context: Context) {
         acc.tap(clearBtn.x, clearBtn.y)
         delay(480)
 
-        // 3. Group placements by (Element, Role) so each bucket is filtered only ONCE (<= 7 cards, zero scroll!)
-        val groups = formation.placements.groupBy { it.element to it.role }
+        // Reset both filter rows to "Tất cả" so active filter tracking starts from a known state
+        if (expanded) {
+            val rAll = geo.roleFilterAll()
+            acc.tap(rAll.x, rAll.y)
+            delay(160)
+        }
+        val eAllInit = geo.elementFilterAll()
+        acc.tap(eAllInit.x, eAllInit.y)
+        delay(200)
+
+        // 3. Sort & group placements by (Element, Role) so we never double-tap an already-selected filter
+        val groups = formation.placements
+            .groupBy { it.element to it.role }
+            .entries
+            .sortedWith(compareBy({ it.key.first.filterIndex }, { it.key.second.filterIndex }))
+
+        var activeRole: Role? = null
+        var activeElement: Element? = null
         var placed = 0
         val total = formation.placements.size
 
         for ((bucket, placements) in groups) {
             val (element, role) = bucket
 
-            // Tap Role filter (row 1) + Element filter (row 2)
-            if (expanded) {
+            // Only tap Role or Element when changing it (prevents accidental toggle-off)
+            if (expanded && role != activeRole) {
                 val rBtn = geo.roleFilterButton(role)
                 acc.tap(rBtn.x, rBtn.y)
+                activeRole = role
                 delay(cfg.stepDelayMs)
             }
-            val eBtn = geo.elementFilterButton(element)
-            acc.tap(eBtn.x, eBtn.y)
-            delay(maxOf(340L, cfg.stepDelayMs + 120L))
+            if (element != activeElement) {
+                val eBtn = geo.elementFilterButton(element)
+                acc.tap(eBtn.x, eBtn.y)
+                activeElement = element
+                delay(cfg.stepDelayMs)
+            }
+            delay(maxOf(260L, cfg.stepDelayMs + 80L))
 
             // Capture tray & match cards in this (Element, Role) bucket
             val trayBmp = cap.captureBitmap()
@@ -358,10 +390,33 @@ class AutomationEngine(context: Context) {
                 }
                 val from = slot.rect.center()
                 val to = geo.boardCellRect(p.row, p.col, filterExpanded = expanded).center()
-                acc.drag(from.x, from.y, to.x, to.y, cfg.dragDurationMs)
-                placed++
-                AutoStateBus.update { it.copy(message = "Đang xếp $placed/$total (${p.familyId})") }
-                delay(cfg.stepDelayMs)
+
+                var deployed = false
+                for (attempt in 1..2) {
+                    val dur = if (attempt == 1) cfg.dragDurationMs else (cfg.dragDurationMs + 110L)
+                    acc.drag(from.x, from.y, to.x, to.y, dur)
+                    delay(maxOf(260L, cfg.stepDelayMs + 40L))
+
+                    val checkBmp = cap.captureBitmap()
+                    if (checkBmp != null) {
+                        deployed = try {
+                            detector.isTrayCardDeployed(checkBmp, slot.rect)
+                        } finally {
+                            checkBmp.recycle()
+                        }
+                    } else {
+                        deployed = true
+                    }
+                    if (deployed) break
+                    AutoStateBus.log("Kéo lại ${p.familyId} (lần $attempt chưa ăn)")
+                }
+
+                if (deployed) {
+                    placed++
+                    AutoStateBus.update { it.copy(message = "Đang xếp $placed/$total (${p.familyId})") }
+                } else {
+                    AutoStateBus.log("Không kéo được ${p.familyId} lên ô (${p.row + 1},${p.col + 1})")
+                }
             }
         }
 
