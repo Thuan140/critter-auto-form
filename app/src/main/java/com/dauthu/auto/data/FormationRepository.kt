@@ -10,12 +10,16 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class FormationRepository(
     private val context: Context,
     private val catalog: TatariCatalog
 ) {
-    private val memoryCache = HashMap<Int, List<FormationEntry>>()
     private val diskCacheDir: File by lazy {
         File(context.filesDir, "formations_cache").apply { mkdirs() }
     }
@@ -23,6 +27,13 @@ class FormationRepository(
     companion object {
         private const val RAW_BASE =
             "https://raw.githubusercontent.com/qaz6209031/clash-critters-formations/main"
+
+        // Shared across MainActivity & AutomationEngine so clearing cache invalidates everywhere
+        private val memoryCache = ConcurrentHashMap<Int, List<FormationEntry>>()
+        private val failedChapterAtMs = ConcurrentHashMap<Int, Long>()
+        private const val FAILED_RETRY_COOLDOWN_MS = 60_000L
+        private val _cacheVersion = MutableStateFlow(0L)
+        val cacheVersion: StateFlow<Long> = _cacheVersion.asStateFlow()
 
         /**
          * Pure parser exposed for unit tests (can run without Android Context).
@@ -138,45 +149,83 @@ class FormationRepository(
     ): List<FormationEntry> = withContext(Dispatchers.IO) {
         if (!forceRefresh) {
             memoryCache[chapter]?.let { return@withContext it }
+        } else {
+            failedChapterAtMs.remove(chapter)
         }
 
         val cacheFile = File(diskCacheDir, "stage-$chapter.json")
         var jsonText: String? = null
+        var loadedFromDisk = false
 
         if (!forceRefresh && cacheFile.exists() && cacheFile.length() > 10) {
-            jsonText = cacheFile.readText()
+            jsonText = runCatching { cacheFile.readText() }.getOrNull()
+            loadedFromDisk = jsonText != null
         }
 
         if (jsonText == null) {
-            jsonText = downloadChapterJson(chapter)
-            if (jsonText != null) {
-                cacheFile.writeText(jsonText)
-            } else if (cacheFile.exists()) {
-                jsonText = cacheFile.readText()
+            val lastFail = failedChapterAtMs[chapter]
+            val inCooldown = !forceRefresh &&
+                lastFail != null &&
+                (System.currentTimeMillis() - lastFail) in 0L..FAILED_RETRY_COOLDOWN_MS
+            if (!inCooldown) {
+                jsonText = downloadChapterJson(chapter)
+                if (jsonText != null) {
+                    failedChapterAtMs.remove(chapter)
+                    runCatching { cacheFile.writeText(jsonText) }
+                } else {
+                    failedChapterAtMs[chapter] = System.currentTimeMillis()
+                }
+            }
+            if (jsonText == null && cacheFile.exists()) {
+                jsonText = runCatching { cacheFile.readText() }.getOrNull()
+                loadedFromDisk = jsonText != null
             }
         }
 
         if (jsonText == null) return@withContext emptyList()
 
         catalog.ensureLoaded()
-        val parsed = parseChapterJson(chapter, jsonText) { formId -> catalog.familyForForm(formId) }
-        memoryCache[chapter] = parsed
+        val parsed = try {
+            parseChapterJson(chapter, jsonText) { formId -> catalog.familyForForm(formId) }
+        } catch (_: Exception) {
+            // Corrupt cached JSON -> delete and try a clean download once
+            runCatching { cacheFile.delete() }
+            if (loadedFromDisk) {
+                val fresh = downloadChapterJson(chapter)
+                if (fresh != null) {
+                    runCatching { cacheFile.writeText(fresh) }
+                    runCatching {
+                        parseChapterJson(chapter, fresh) { formId -> catalog.familyForForm(formId) }
+                    }.getOrDefault(emptyList())
+                } else {
+                    emptyList()
+                }
+            } else {
+                emptyList()
+            }
+        }
+        if (parsed.isNotEmpty()) {
+            memoryCache[chapter] = parsed
+        }
         parsed
     }
 
     fun clearCache() {
         memoryCache.clear()
+        failedChapterAtMs.clear()
         diskCacheDir.listFiles()?.forEach { it.delete() }
+        _cacheVersion.update { it + 1L }
     }
 
     private fun downloadChapterJson(chapter: Int): String? {
         val urlStr = "$RAW_BASE/stage-$chapter/reviewed-formations.json"
+        var conn: HttpURLConnection? = null
         return try {
-            val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 12_000
-                readTimeout = 15_000
+            conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 6_000
+                readTimeout = 8_000
                 requestMethod = "GET"
-                setRequestProperty("User-Agent", "DauThuAuto/1.0")
+                setRequestProperty("User-Agent", "DauThuAuto/1.5.0")
             }
             if (conn.responseCode == 200) {
                 conn.inputStream.bufferedReader().use { it.readText() }
@@ -185,6 +234,8 @@ class FormationRepository(
             }
         } catch (_: Exception) {
             null
+        } finally {
+            conn?.disconnect()
         }
     }
 }

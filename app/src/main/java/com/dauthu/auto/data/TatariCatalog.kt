@@ -10,19 +10,32 @@ import com.dauthu.auto.model.TatariForm
 import com.google.gson.JsonParser
 import java.util.concurrent.ConcurrentHashMap
 
-class TatariCatalog(private val context: Context) {
+class TatariCatalog(context: Context) {
+    private val appContext = context.applicationContext
     private val familiesById = LinkedHashMap<String, TatariFamily>()
     private val formToFamilyId = HashMap<String, String>()
-    private val spriteCache = ConcurrentHashMap<String, Bitmap>()
 
     @Volatile
     private var loaded = false
+
+    companion object {
+        @Volatile
+        private var sharedInstance: TatariCatalog? = null
+
+        private val sharedSpriteCache = ConcurrentHashMap<String, Bitmap>()
+
+        fun getInstance(context: Context): TatariCatalog {
+            return sharedInstance ?: synchronized(this) {
+                sharedInstance ?: TatariCatalog(context.applicationContext).also { sharedInstance = it }
+            }
+        }
+    }
 
     fun ensureLoaded() {
         if (loaded) return
         synchronized(this) {
             if (loaded) return
-            val jsonText = context.assets.open("tatari_catalog.json").bufferedReader().use { it.readText() }
+            val jsonText = appContext.assets.open("tatari_catalog.json").bufferedReader().use { it.readText() }
             val root = JsonParser.parseString(jsonText).asJsonObject
             val familiesArr = root.getAsJsonArray("families")
             for (elem in familiesArr) {
@@ -42,13 +55,13 @@ class TatariCatalog(private val context: Context) {
                 }.sortedBy { it.tier }
                 familiesById[fid] = TatariFamily(fid, name, element, role, forms)
                 for (f in forms) {
-                    formToFamilyId[f.formId] = fid
+                    formToFamilyId[f.formId.lowercase()] = fid
                 }
             }
             val mapObj = root.getAsJsonObject("form_to_family")
             if (mapObj != null) {
                 for ((k, v) in mapObj.entrySet()) {
-                    formToFamilyId[k] = v.asString
+                    formToFamilyId[k.lowercase()] = v.asString
                 }
             }
             loaded = true
@@ -77,11 +90,11 @@ class TatariCatalog(private val context: Context) {
     }
 
     fun loadSpriteBitmap(formId: String): Bitmap? {
-        spriteCache[formId]?.let { return it }
+        sharedSpriteCache[formId]?.takeIf { !it.isRecycled }?.let { return it }
         return try {
-            context.assets.open("sprites/$formId.png").use { stream ->
+            appContext.assets.open("sprites/$formId.png").use { stream ->
                 BitmapFactory.decodeStream(stream)?.also { bmp ->
-                    spriteCache[formId] = bmp
+                    sharedSpriteCache[formId] = bmp
                 }
             }
         } catch (_: Exception) {

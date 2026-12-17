@@ -29,8 +29,7 @@ class TatariCardMatcher(
         val maskIndices: IntArray,
         val rCentered: FloatArray,
         val gCentered: FloatArray,
-        val bCentered: FloatArray,
-        val norm: Float
+        val bCentered: FloatArray
     )
 
     private data class SpriteFeature(
@@ -42,6 +41,13 @@ class TatariCardMatcher(
         val row: Int,
         val col: Int,
         val rect: RectF2
+    )
+
+    data class ScannedTrayUnit(
+        val familyId: String,
+        val detectedTier: Int,
+        val rankInElement: Int,
+        val confidence: Float
     )
 
     private val featureCache = ConcurrentHashMap<String, SpriteFeature>()
@@ -72,10 +78,17 @@ class TatariCardMatcher(
         }
     }
 
+    companion object {
+        internal const val MIN_BUCKET_MATCH_SCORE_EXPANDED = 0.20f
+        internal const val MIN_BUCKET_MATCH_SCORE_COLLAPSED = 0.26f
+        internal const val MIN_SCAN_MATCH_SCORE = 0.25f
+    }
+
     /**
      * Given a screenshot of the SETUP screen after filtering to (element, role),
      * maps each visible, non-empty, undeployed tray card to its best matching TatariFamily
-     * using 1-to-1 greedy optimal assignment.
+     * using 1-to-1 greedy optimal assignment with a confidence floor so unowned units
+     * are never falsely mapped to unrelated cards.
      *
      * Returns Map<familyId, SlotCandidate>.
      */
@@ -86,6 +99,7 @@ class TatariCardMatcher(
         role: Role,
         filterExpanded: Boolean = true
     ): Map<String, SlotCandidate> {
+        if (screenBmp.width < 16 || screenBmp.height < 16) return emptyMap()
         val bucketFamilies = catalog.familiesInBucket(element, role)
         if (bucketFamilies.isEmpty()) return emptyMap()
 
@@ -101,34 +115,50 @@ class TatariCardMatcher(
         }
         if (slots.isEmpty()) return emptyMap()
 
-        // Fast path: only 1 family in this (Element, Role) bucket and 1 visible slot!
-        if (bucketFamilies.size == 1 && slots.size == 1) {
+        // Fast path is ONLY safe when Role filter is expanded (tray strictly contains this single bucket)
+        if (filterExpanded && bucketFamilies.size == 1 && slots.size == 1) {
             return mapOf(bucketFamilies[0].familyId to slots[0])
         }
+
+        // When Role filter failed to expand, compare against ALL families of this element so
+        // cards of other roles claim their own family during 1-to-1 assignment instead of
+        // falsely colliding with target-role families.
+        val candidateFamilies = if (filterExpanded) {
+            bucketFamilies
+        } else {
+            catalog.allFamilies().filter { it.element == element }
+        }
+        val bucketFamilyIds = bucketFamilies.mapTo(HashSet(bucketFamilies.size)) { it.familyId }
+        val minScore = if (filterExpanded) MIN_BUCKET_MATCH_SCORE_EXPANDED else MIN_BUCKET_MATCH_SCORE_COLLAPSED
 
         // Extract portrait features for every visible slot
         val slotPortraits = slots.map { slot -> extractCardPortrait(screenBmp, slot.rect) }
 
         // Compute full (slotIdx, familyIdx) score list
         data class PairScore(val slotIdx: Int, val familyId: String, val score: Float)
-        val pairs = ArrayList<PairScore>(slots.size * bucketFamilies.size)
+        val pairs = ArrayList<PairScore>(slots.size * candidateFamilies.size)
 
         for (sIdx in slots.indices) {
             val (cardRgb40, cardHist) = slotPortraits[sIdx]
-            for (fam in bucketFamilies) {
+            for (fam in candidateFamilies) {
                 val score = scoreFamilyAgainstCard(fam, cardRgb40, cardHist)
                 pairs.add(PairScore(sIdx, fam.familyId, score))
             }
         }
 
-        // 1-to-1 greedy assignment: highest confidence pairs lock first so no two families collide
+        // 1-to-1 greedy assignment with minimum confidence threshold
         pairs.sortByDescending { it.score }
         val usedSlots = HashSet<Int>()
+        val usedFams = HashSet<String>()
         val result = LinkedHashMap<String, SlotCandidate>()
         for (p in pairs) {
-            if (p.slotIdx !in usedSlots && p.familyId !in result) {
+            if (p.score < minScore) break
+            if (p.slotIdx !in usedSlots && p.familyId !in usedFams) {
                 usedSlots.add(p.slotIdx)
-                result[p.familyId] = slots[p.slotIdx]
+                usedFams.add(p.familyId)
+                if (p.familyId in bucketFamilyIds) {
+                    result[p.familyId] = slots[p.slotIdx]
+                }
             }
         }
         return result
@@ -153,12 +183,77 @@ class TatariCardMatcher(
         return pixels to hist
     }
 
-    private fun scoreFamilyAgainstCard(
+    /**
+     * Scans the top visible cards in a single Element tab (Role = All) after Clear All.
+     * Because the game sorts your tray strongest-first (left to right), this detects
+     * your real built T3/T4 Red/Gold units and their evolution tiers directly from the tray.
+     */
+    fun scanTopUnitsForElement(
+        screenBmp: Bitmap,
+        geo: LayoutGeometry,
+        element: Element,
+        filterExpanded: Boolean = true,
+        maxCardsToRead: Int = 5
+    ): List<ScannedTrayUnit> {
+        if (screenBmp.width < 16 || screenBmp.height < 16) return emptyList()
+        // Match against ALL families of this element first so 2-tier cards claim their own
+        // 2-tier family during 1-to-1 assignment instead of falsely matching a 3-tier family!
+        val allElemFamilies = catalog.allFamilies().filter { it.element == element }
+        if (allElemFamilies.isEmpty()) return emptyList()
+        val eligible3TierIds = allElemFamilies
+            .filter { (it.forms.maxOfOrNull { f -> f.tier } ?: 1) >= 3 }
+            .map { it.familyId }
+            .toHashSet()
+
+        // Game orders tray column-by-column (col 0 row 0, col 0 row 1, col 1 row 0, col 1 row 1...)
+        val orderedSlots = ArrayList<SlotCandidate>(10)
+        for (c in 0..4) {
+            for (r in 0..1) {
+                val rect = geo.trayCardRect(r, c, filterExpanded)
+                if (!detector.isTraySlotEmpty(screenBmp, rect)) {
+                    orderedSlots.add(SlotCandidate(r, c, rect))
+                }
+            }
+        }
+        val topSlots = orderedSlots.take(maxCardsToRead)
+        if (topSlots.isEmpty()) return emptyList()
+
+        val portraits = topSlots.map { extractCardPortrait(screenBmp, it.rect) }
+        data class MatchCand(val slotIdx: Int, val familyId: String, val tier: Int, val score: Float)
+        val cands = ArrayList<MatchCand>()
+
+        for (sIdx in topSlots.indices) {
+            val (cardRgb40, cardHist) = portraits[sIdx]
+            for (fam in allElemFamilies) {
+                val (score, bestTier) = scoreFamilyWithTier(fam, cardRgb40, cardHist)
+                cands.add(MatchCand(sIdx, fam.familyId, bestTier, score))
+            }
+        }
+
+        cands.sortByDescending { it.score }
+        val usedSlots = HashSet<Int>()
+        val usedFams = HashSet<String>()
+        val out = ArrayList<ScannedTrayUnit>()
+        for (m in cands) {
+            if (m.score <= MIN_SCAN_MATCH_SCORE) break
+            if (m.slotIdx !in usedSlots && m.familyId !in usedFams) {
+                usedSlots.add(m.slotIdx)
+                usedFams.add(m.familyId)
+                if (m.familyId in eligible3TierIds) {
+                    out.add(ScannedTrayUnit(m.familyId, m.tier, m.slotIdx, m.score))
+                }
+            }
+        }
+        return out.sortedBy { it.rankInElement }
+    }
+
+    private fun scoreFamilyWithTier(
         family: TatariFamily,
         cardPixels40: IntArray,
         cardHist: FloatArray
-    ): Float {
+    ): Pair<Float, Int> {
         var best = -10f
+        var bestTier = family.forms.maxOfOrNull { it.tier } ?: 1
         for (form in family.forms) {
             val feat = getOrBuildFeature(form.formId) ?: continue
             val histSim = dot(cardHist, feat.hsvHist)
@@ -168,10 +263,19 @@ class TatariCardMatcher(
                 if (z > bestZncc) bestZncc = z
             }
             val combined = 0.85f * bestZncc + 0.15f * histSim
-            if (combined > best) best = combined
+            if (combined > best) {
+                best = combined
+                bestTier = form.tier
+            }
         }
-        return best
+        return best to bestTier
     }
+
+    private fun scoreFamilyAgainstCard(
+        family: TatariFamily,
+        cardPixels40: IntArray,
+        cardHist: FloatArray
+    ): Float = scoreFamilyWithTier(family, cardPixels40, cardHist).first
 
     private fun getOrBuildFeature(formId: String): SpriteFeature? {
         featureCache[formId]?.let { return it }
@@ -231,18 +335,12 @@ class TatariCardMatcher(
         val rc = FloatArray(n)
         val gc = FloatArray(n)
         val bc = FloatArray(n)
-        var sumSq = 0f
         for (i in 0 until n) {
-            val dr = rs[i] - meanR
-            val dg = gs[i] - meanG
-            val db = bs[i] - meanB
-            rc[i] = dr
-            gc[i] = dg
-            bc[i] = db
-            sumSq += dr * dr + dg * dg + db * db
+            rc[i] = rs[i] - meanR
+            gc[i] = gs[i] - meanG
+            bc[i] = bs[i] - meanB
         }
-        val norm = sqrt(sumSq) + 1e-6f
-        return SpriteTemplate(sz, indices.toIntArray(), rc, gc, bc, norm)
+        return SpriteTemplate(sz, indices.toIntArray(), rc, gc, bc)
     }
 
     private fun bestSlidingZncc(cardPixels40: IntArray, tmpl: SpriteTemplate): Float {

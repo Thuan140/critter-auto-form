@@ -9,14 +9,22 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
 class StageOcrEngine {
-    private val recognizer by lazy {
+    private val recognizerDelegate = lazy {
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    }
+    private val recognizer by recognizerDelegate
+
+    fun close() {
+        if (recognizerDelegate.isInitialized()) {
+            runCatching { recognizer.close() }
+        }
     }
 
     /**
      * Crops the top-center stage badge ("17-6") and runs offline ML Kit OCR.
      */
     suspend fun readStageId(screenBitmap: Bitmap, geo: LayoutGeometry): StageId? {
+        if (screenBitmap.width < 16 || screenBitmap.height < 16) return null
         val r = geo.stageBadgeRect()
         val x = r.left.toInt().coerceIn(0, screenBitmap.width - 2)
         val y = r.top.toInt().coerceIn(0, screenBitmap.height - 2)

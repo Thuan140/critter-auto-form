@@ -21,6 +21,7 @@ import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
 import androidx.core.app.NotificationCompat
+import androidx.core.content.IntentCompat
 import com.dauthu.auto.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,6 +48,8 @@ class ScreenCaptureService : Service() {
     private var imageReader: ImageReader? = null
     private var handlerThread: HandlerThread? = null
     private var handler: Handler? = null
+    private val frameLock = Any()
+    private var lastCapturedFrame: Bitmap? = null
 
     var captureWidth: Int = 1080
         private set
@@ -67,8 +70,9 @@ class ScreenCaptureService : Service() {
         }
 
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
-        @Suppress("DEPRECATION")
-        val resultData: Intent? = intent?.getParcelableExtra(EXTRA_RESULT_DATA)
+        val resultData: Intent? = intent?.let {
+            IntentCompat.getParcelableExtra(it, EXTRA_RESULT_DATA, Intent::class.java)
+        }
 
         if (resultCode != 0 && resultData != null) {
             startProjection(resultCode, resultData)
@@ -83,12 +87,22 @@ class ScreenCaptureService : Service() {
         stopProjection()
 
         val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        val metrics = DisplayMetrics()
-        @Suppress("DEPRECATION")
-        wm.defaultDisplay.getRealMetrics(metrics)
-        captureWidth = metrics.widthPixels
-        captureHeight = metrics.heightPixels
-        captureDensity = metrics.density
+        val densityDpi: Int
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = wm.maximumWindowMetrics.bounds
+            captureWidth = bounds.width()
+            captureHeight = bounds.height()
+            captureDensity = resources.displayMetrics.density
+            densityDpi = resources.displayMetrics.densityDpi
+        } else {
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            wm.defaultDisplay.getRealMetrics(metrics)
+            captureWidth = metrics.widthPixels
+            captureHeight = metrics.heightPixels
+            captureDensity = metrics.density
+            densityDpi = metrics.densityDpi
+        }
 
         handlerThread = HandlerThread("ScreenCaptureThread").apply { start() }
         handler = Handler(handlerThread!!.looper)
@@ -117,7 +131,7 @@ class ScreenCaptureService : Service() {
             "DauThuCapture",
             captureWidth,
             captureHeight,
-            metrics.densityDpi,
+            densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             imageReader!!.surface,
             null,
@@ -138,9 +152,15 @@ class ScreenCaptureService : Service() {
             reader.acquireLatestImage()
         } catch (_: Exception) {
             null
-        } ?: return null
+        }
+        if (image == null) {
+            // Static screen produced no new frame since last read -> return cached copy
+            return synchronized(frameLock) {
+                lastCapturedFrame?.takeIf { !it.isRecycled }?.copy(Bitmap.Config.ARGB_8888, false)
+            }
+        }
 
-        return try {
+        val fresh = try {
             val plane = image.planes[0]
             val buffer = plane.buffer
             val pixelStride = plane.pixelStride
@@ -162,9 +182,21 @@ class ScreenCaptureService : Service() {
         } finally {
             image.close()
         }
+
+        if (fresh != null) {
+            synchronized(frameLock) {
+                lastCapturedFrame?.recycle()
+                lastCapturedFrame = fresh.copy(Bitmap.Config.ARGB_8888, false)
+            }
+        }
+        return fresh
     }
 
     private fun stopProjection() {
+        synchronized(frameLock) {
+            lastCapturedFrame?.recycle()
+            lastCapturedFrame = null
+        }
         virtualDisplay?.release()
         virtualDisplay = null
         imageReader?.close()

@@ -7,6 +7,23 @@ enum class Element(val apiName: String, val displayVi: String, val filterIndex: 
     ROCK("Rock", "Đất", 3),
     LIGHTNING("Lightning", "Điện", 4);
 
+    /** Returns the element that this element hard-counters (Water > Fire > Grass > Rock > Lightning > Water). */
+    fun strongAgainst(): Element = when (this) {
+        WATER -> FIRE
+        FIRE -> GRASS
+        GRASS -> ROCK
+        ROCK -> LIGHTNING
+        LIGHTNING -> WATER
+    }
+
+    /** Returns +1 if this element counters [enemy], -1 if countered by [enemy], 0 otherwise. */
+    fun matchupAgainst(enemy: Element?): Int = when {
+        enemy == null -> 0
+        strongAgainst() == enemy -> 1
+        enemy.strongAgainst() == this -> -1
+        else -> 0
+    }
+
     companion object {
         fun fromApi(name: String?): Element? =
             entries.firstOrNull { it.apiName.equals(name, ignoreCase = true) }
@@ -36,13 +53,13 @@ data class StageId(val chapter: Int, val stage: Int) : Comparable<StageId> {
     }
 
     companion object {
-        private val STAGE_REGEX = Regex("""(\d{1,2})\s*[-–—_~:]\s*(\d{1,2})""")
+        private val STAGE_REGEX = Regex("""(\d{1,2})\s*[-–—−_~:]\s*(\d{1,2})""")
 
         fun parse(raw: String): StageId? {
             // Normalize common OCR confusions in digits
             val cleaned = raw
                 .replace('O', '0').replace('o', '0')
-                .replace('I', '1').replace('l', '1')
+                .replace('I', '1').replace('l', '1').replace('|', '1')
                 .replace('S', '5')
                 .trim()
             val match = STAGE_REGEX.find(cleaned) ?: return null
@@ -85,10 +102,13 @@ data class FormationEntry(
     val tatariLevel: Int?,
     val selectedForWebsite: Boolean,
     val board: List<List<String?>>,
-    val placements: List<BoardPlacement>
+    val placements: List<BoardPlacement>,
+    val customLabel: String? = null,
+    val isSmart: Boolean = false
 ) {
     val stageRangeLabel: String
-        get() = if (stageStart == stageEnd) "$chapter-$stageStart" else "$chapter-$stageStart – $chapter-$stageEnd"
+        get() = customLabel
+            ?: if (stageStart == stageEnd) "$chapter-$stageStart" else "$chapter-$stageStart – $chapter-$stageEnd"
 
     fun boardSignature(): String =
         board.joinToString("|") { row -> row.joinToString(",") { it ?: "_" } }

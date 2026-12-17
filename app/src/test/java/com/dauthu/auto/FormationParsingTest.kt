@@ -25,6 +25,7 @@ class FormationParsingTest {
         assertEquals(StageId(17, 6), StageId.parse("17-6"))
         assertEquals(StageId(8, 3), StageId.parse(" 8 – 3 "))
         assertEquals(StageId(10, 20), StageId.parse("I0-2O"))
+        assertEquals(StageId(12, 4), StageId.parse("|2−4"))
         assertNull(StageId.parse("Cấp 438"))
     }
 
